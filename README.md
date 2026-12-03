@@ -110,9 +110,8 @@ As with `Local` secrets above, you can specify a single 1Password vault by name 
 ## Development
 
 - Ensure you have `make` installed.
-- Create a virtual environment: `make setup-venv`.
-- Activate the virtual environment: `source ./venv/bin/activate`.
-- Install dependencies: `make install-deps`.
+- Install [Poetry](https://python-poetry.org/docs/#installation) (v2+).
+- Install dependencies: `make install-deps` (Poetry creates and manages the virtual environment).
 
 Then you can install (link) the repo globally with `make local-install`.
 

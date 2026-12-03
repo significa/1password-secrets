@@ -1,4 +1,0 @@
-python-dotenv==1.2.4
-requests==2.34.2
-rich==15.0.0
-inquirer==3.4.1

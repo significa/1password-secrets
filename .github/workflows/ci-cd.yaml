@@ -14,11 +14,27 @@ on:
   repository_dispatch:
 
 jobs:
-  test-and-publish:
-    name: Test and publish
+  test-and-build:
+    name: Test and build
     uses: significa/actions/.github/workflows/python-package.yaml@python-poetry
-    permissions:
-      contents: read
-      id-token: write
     with:
       lint_command: make lint
+
+  publish:
+    name: Publish to PyPI
+    needs: test-and-build
+    if: needs.test-and-build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # PyPI trusted publishing (OIDC)
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-pypi-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.test-and-build.outputs.artifact_name }}
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

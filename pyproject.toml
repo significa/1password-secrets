@@ -31,7 +31,7 @@ Homepage = "https://github.com/significa/fly-1password-secrets"
 packages = [{ include = "onepassword_secrets" }]
 
 [tool.poetry.group.dev.dependencies]
-ruff = "==0.17.6"
+ruff = "==0.17.7"
 pyright = "==1.1.414"
 
 [build-system]
